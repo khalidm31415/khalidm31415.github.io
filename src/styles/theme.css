@@ -49,6 +49,8 @@
   --term-muted: #8b949c;
   --term-green: #79b095;
   --term-blue: #83adc9;
+  --header-bg: rgba(24, 27, 30, 0.92);
+  --header-border: #2a2f35;
   --term-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 
   --dock-glass-top: rgba(58, 66, 76, 0.66);
@@ -69,6 +71,9 @@
   --dock-tooltip-text: #f3f6f8;
   --dock-touch-text: #d6dde3;
   --dock-touch-active-text: #ffffff;
+  --dock-glyph: #e8ecef;
+  --dock-glyph-cutout: #3a424a;
+  --dock-glyph-active-bg: rgba(255, 255, 255, 0.14);
   --in-oklab: ;
 
   /* Default resolved tokens (Dark by default) */
@@ -129,6 +134,8 @@
   --term-muted: #687077;
   --term-green: #246349;
   --term-blue: #25506d;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --header-border: #e1e2de;
   --term-shadow: 0 8px 24px rgba(18, 24, 29, 0.06);
 
   --dock-glass-top: rgba(255, 255, 255, 0.78);
@@ -148,6 +155,9 @@
   --dock-tooltip-text: #181c20;
   --dock-touch-text: #3d454d;
   --dock-touch-active-text: #15191d;
+  --dock-glyph: #2b4c65;
+  --dock-glyph-cutout: #eef0f2;
+  --dock-glyph-active-bg: rgba(43, 76, 101, 0.12);
 }
 
 :root[data-theme='dark'] {
@@ -230,34 +240,52 @@ button {
 /* Main uncrowded shell (extra bottom padding clears the floating bottom dock) */
 .page-shell {
   max-width: 980px;
-  min-height: 100dvh;
+  min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: 1.75rem 1.5rem 6.4rem;
+  padding: 1.9rem 1.5rem 6.4rem;
   display: flex;
   flex-direction: column;
 }
 
 @media (max-width: 620px) {
   .page-shell {
-    padding: 1.25rem 1rem 6.4rem;
+    padding: 1.35rem 1rem 6.4rem;
   }
 }
 
-/* Top bar & Lively Expressive Name Signature */
+/* Full-width Website Header Band */
 .top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.top-nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.78rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
   flex-wrap: wrap;
+}
+
+@media (max-width: 620px) {
+  .top-nav-inner {
+    padding: 0.7rem 1rem;
+  }
 }
 
 .brand-wordmark {
   display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.62rem;
   padding: 0;
   background: transparent;
   border: 0;
@@ -266,47 +294,83 @@ button {
   position: relative;
 }
 
-.brand-prompt {
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--accent-green);
-  letter-spacing: -0.04em;
-  transition: transform 180ms ease;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #2f855e;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand-wordmark:hover .brand-prompt {
-  transform: translateX(2px);
+:root[data-theme='dark'] .brand-logo {
+  color: #62b68c;
+}
+
+.brand-wordmark:hover .brand-logo {
+  transform: scale(1.05);
 }
 
 .brand-signature {
-  font-size: 1.48rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.82rem;
 }
 
-.brand-first {
-  color: var(--ink-primary);
+.brand-name {
+  font-family: 'Outfit', var(--font-sans);
+  font-size: 1.46rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #16181a;
 }
 
-.brand-last {
-  background: linear-gradient(110deg, var(--accent-blue) 0%, #2b6f6b 50%, var(--accent-green) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+:root[data-theme='dark'] .brand-name {
+  color: #f3f6f8;
 }
 
-:root[data-theme='dark'] .brand-last {
-  background: linear-gradient(110deg, #8ec0df 0%, #7ec2bd 50%, #86c9a5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border-subtle);
+  flex-shrink: 0;
 }
 
-@media (max-width: 520px) {
+.brand-subtitle {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #626a71;
+  line-height: 1.1;
+}
+
+:root[data-theme='dark'] .brand-subtitle {
+  color: #8d959c;
+}
+
+@media (max-width: 600px) {
   .brand-signature {
-    font-size: 1.28rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+
+  .brand-divider {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 1.24rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.68rem;
+  }
+
+  .brand-logo svg {
+    width: 29px;
+    height: 29px;
   }
 }
 
@@ -374,11 +438,10 @@ button {
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 0.62rem;
-  height: 64px;
-  padding: 0 0.72rem 0.34rem;
+  gap: 10px;
+  height: 62px;
+  padding: 0 12px 5px;
   border-radius: 20px;
-  corner-shape: squircle;
   background: linear-gradient(
     180deg var(--in-oklab),
     var(--dock-glass-top) 0%,
@@ -392,9 +455,9 @@ button {
 
 .dock-divider {
   width: 1px;
-  height: 36px;
+  height: 34px;
   align-self: center;
-  margin: 0 0.12rem;
+  margin: 0 2px;
   background-color: var(--dock-divider-color);
   border-radius: 1px;
   flex-shrink: 0;
@@ -424,21 +487,18 @@ button {
   outline-offset: 3px;
 }
 
-/* Tactile macOS Big Sur / Sequoia Squircle App Tiles */
+/* Smooth rounded app tiles matching mockup */
 .dock-app-tile {
-  width: var(--app-size, 46px);
-  height: var(--app-size, 46px);
-  border-radius: calc(var(--app-size, 46px) * 0.27);
-  corner-shape: squircle;
+  width: var(--app-size, 44px);
+  height: var(--app-size, 44px);
+  border-radius: calc(var(--app-size, 44px) * 0.273);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.28),
-    0 5px 12px rgba(0, 0, 0, 0.3),
-    0 1.5px 3px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.24);
   transition:
     box-shadow 180ms ease,
     filter 180ms ease;
@@ -448,13 +508,12 @@ button {
 .dock-item[aria-selected='true'] .dock-app-tile {
   box-shadow:
     0 0 0 1.5px var(--dock-active-ring),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.26),
-    0 6px 14px rgba(0, 0, 0, 0.34);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    0 5px 12px rgba(0, 0, 0, 0.3);
 }
 
 .dock-item:active .dock-app-tile {
-  filter: brightness(0.9);
+  filter: brightness(0.92);
 }
 
 .dock-app-glyph {
@@ -463,41 +522,44 @@ button {
   justify-content: center;
   transform: scale(var(--icon-scale, 1));
   transform-origin: center;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22));
 }
 
-/* Warm Charcoal, Slate Blue, Petrol, Forest Sage, and Stone Tile Finishes */
 .dock-tile-about {
-  background: linear-gradient(180deg var(--in-oklab), #333a42 0%, #171b1f 100%);
-  box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.11),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.4),
-    0 5px 12px rgba(0, 0, 0, 0.32);
+  background: linear-gradient(180deg var(--in-oklab), #2f353b 0%, #20252a 100%);
 }
 
 .dock-item[aria-selected='true'] .dock-tile-about {
   box-shadow:
     0 0 0 1.5px var(--dock-active-ring),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
-    0 6px 14px rgba(0, 0, 0, 0.36);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    0 5px 12px rgba(0, 0, 0, 0.3);
 }
 
-.dock-tile-projects {
-  background: linear-gradient(180deg var(--in-oklab), #5386ac 0%, #294d68 100%);
-}
-
-.dock-tile-experience {
-  background: linear-gradient(180deg var(--in-oklab), #427482 0%, #22444e 100%);
-}
-
-.dock-tile-education {
-  background: linear-gradient(180deg var(--in-oklab), #4a8669 0%, #26503c 100%);
-}
-
+/* Single-accent slate tiles with off-white glyphs */
+.dock-tile-projects,
+.dock-tile-experience,
+.dock-tile-education,
 .dock-tile-faq {
-  background: linear-gradient(180deg var(--in-oklab), #64707a 0%, #3a434b 100%);
+  background: #2b3640;
+  color: #eef0ee;
+  transition:
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.dock-tile-projects .dock-app-glyph,
+.dock-tile-experience .dock-app-glyph,
+.dock-tile-education .dock-app-glyph,
+.dock-tile-faq .dock-app-glyph {
+  filter: none;
+}
+
+.glyph-cutout-stroke {
+  stroke: #2b3640;
+}
+
+.glyph-cutout-fill {
+  fill: #2b3640;
 }
 
 /* macOS Floating Caret Tooltip */
@@ -772,7 +834,7 @@ button {
   background-color: var(--term-bg);
   color: var(--term-fg);
   border: 1px solid var(--term-border);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--term-shadow);
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -945,7 +1007,7 @@ button {
   padding: 0.95rem 1.15rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 .connect-email-card {
@@ -1121,7 +1183,7 @@ button {
   padding: 0;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   color: inherit;
@@ -1138,28 +1200,34 @@ button {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background-color: var(--bg-subtle);
+  flex: none;
   overflow: hidden;
+  background-color: var(--bg-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .gallery-thumb-img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 240ms ease;
+  border-radius: 6px;
+  border: 4px solid var(--border-strong);
+  box-sizing: border-box;
+  transition: border-color 160ms ease;
 }
 
 .gallery-tile:hover .gallery-thumb-img {
-  transform: scale(1.025);
+  border-color: var(--accent-blue);
 }
 
 .gallery-slide-count {
   position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
+  right: 1.35rem;
+  bottom: 1.35rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   padding: 0.16rem 0.5rem;
@@ -1234,7 +1302,7 @@ dialog.project-dialog {
   max-height: calc(100dvh - 1.5rem);
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  border-radius: 18px;
   background-color: var(--bg-surface);
   color: var(--ink-primary);
   box-shadow: 0 24px 56px rgba(10, 14, 18, 0.36);
@@ -1570,7 +1638,7 @@ dialog.project-dialog::backdrop {
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.2rem 1.35rem;
 }
 

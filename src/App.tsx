@@ -10,6 +10,7 @@ import {
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { FaqSection } from './components/FaqSection';
 import {
+  IconBrandLogo,
   IconDockEducation,
   IconDockExperience,
   IconDockFaq,
@@ -25,7 +26,7 @@ type ThemeChoice = 'light' | 'dark';
 type TabId = 'about' | 'projects' | 'experience' | 'credentials' | 'faq';
 type NavDirection = 'forward' | 'backward';
 
-const DOCK_BASE_SIZE = 46;
+const DOCK_BASE_SIZE = 44;
 const DOCK_MAX_SIZE = 64;
 const DOCK_SIGMA = 66;
 
@@ -372,43 +373,48 @@ export function App() {
   };
 
   return (
-    <div className="page-shell">
+    <>
       <header className="top-nav no-print">
-        <button
-          type="button"
-          className="brand-wordmark"
-          onClick={() => switchTab('about')}
-          aria-label="Khalid Muhammad — go to About section"
-        >
-          <span className="brand-prompt" aria-hidden="true">
-            ~/
-          </span>
-          <span className="brand-signature">
-            <span className="brand-first">Khalid</span>{' '}
-            <span className="brand-last">Muhammad</span>
-          </span>
-        </button>
-
-        <div className="top-actions">
+        <div className="top-nav-inner">
           <button
             type="button"
-            className="action-btn"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            className="brand-wordmark"
+            onClick={() => switchTab('about')}
+            aria-label="Khalid Muhammad — go to About section"
           >
-            {theme === 'light' ? '◐ Dark' : '◑ Light'}
+            <span className="brand-logo" aria-hidden="true">
+              <IconBrandLogo size={32} />
+            </span>
+            <span className="brand-signature">
+              <span className="brand-name">Khalid</span>
+              <span className="brand-divider" aria-hidden="true" />
+              <span className="brand-subtitle">Software Engineer</span>
+            </span>
           </button>
 
-          <button
-            type="button"
-            className="action-btn action-btn-primary"
-            onClick={() => window.print()}
-          >
-            <IconDownload size={14} />
-            <span>Download PDF</span>
-          </button>
+          <div className="top-actions">
+            <button
+              type="button"
+              className="action-btn"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            >
+              {theme === 'light' ? '◐ Dark' : '◑ Light'}
+            </button>
+
+            <button
+              type="button"
+              className="action-btn action-btn-primary"
+              onClick={() => window.print()}
+            >
+              <IconDownload size={14} />
+              <span>Download PDF</span>
+            </button>
+          </div>
         </div>
       </header>
+
+      <div className="page-shell">
 
       <main className="tabpanels-stage">
         {renderPanel('about', <TerminalHero />)}
@@ -465,5 +471,6 @@ export function App() {
         </div>
       </nav>
     </div>
+    </>
   );
 }

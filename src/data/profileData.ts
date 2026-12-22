@@ -466,7 +466,7 @@ export const WORK_EXPERIENCE: WorkItem[] = [
     role: 'Math Tutor',
     employmentType: 'Part-time',
     company: 'Bimbingan Belajar Alumni 99',
-    companyLogo: '/companies/alumni99.svg',
+    companyLogo: '/companies/alumni99.png',
     period: 'Mar 2016 – May 2018',
     highlights: ['Gave mathematics tutorials for junior and senior high school students.'],
     tech: ['High School Mathematics'],

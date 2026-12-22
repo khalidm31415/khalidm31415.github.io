@@ -1,3 +1,44 @@
+export function IconBrandLogo({ size = 32 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <mask id="khld-disc-cutout">
+          <rect width="36" height="36" fill="white" />
+          <path
+            d="M11.5 13L16.8 18L11.5 23"
+            stroke="black"
+            strokeWidth="3.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <line
+            x1="19.2"
+            y1="23"
+            x2="25"
+            y2="23"
+            stroke="black"
+            strokeWidth="3.1"
+            strokeLinecap="round"
+          />
+        </mask>
+      </defs>
+      <circle
+        cx="18"
+        cy="18"
+        r="16.5"
+        fill="currentColor"
+        mask="url(#khld-disc-cutout)"
+      />
+    </svg>
+  );
+}
+
 export function IconGitHub({ size = 16 }: { size?: number }) {
   return (
     <svg
@@ -154,27 +195,13 @@ export function IconDockProjects({ size = 22 }: { size?: number }) {
       fill="none"
       aria-hidden="true"
     >
-      <rect
-        x="5.5"
-        y="3.5"
-        width="14.5"
-        height="11.5"
-        rx="2.6"
-        fill="#FFFFFF"
-        fillOpacity="0.34"
+      <path
+        d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <rect
-        x="3.5"
-        y="6.75"
-        width="15.5"
-        height="13.25"
-        rx="2.8"
-        fill="#FFFFFF"
-        fillOpacity="0.95"
-      />
-      <rect x="6" y="9.4" width="4.6" height="3.6" rx="1" fill="#2B506C" />
-      <rect x="12" y="9.4" width="4.6" height="3.6" rx="1" fill="#46769B" fillOpacity="0.72" />
-      <rect x="6" y="14.4" width="10.6" height="2.8" rx="1" fill="#2B506C" fillOpacity="0.45" />
     </svg>
   );
 }
@@ -188,36 +215,18 @@ export function IconDockExperience({ size = 22 }: { size?: number }) {
       fill="none"
       aria-hidden="true"
     >
-      <path
-        d="M9 6.75V5.4C9 4.35 9.85 3.5 10.9 3.5h2.2c1.05 0 1.9.85 1.9 1.9v1.35"
-        stroke="#FFFFFF"
-        strokeOpacity="0.78"
-        strokeWidth="2"
+      <g
+        stroke="currentColor"
+        strokeWidth="1.9"
         strokeLinecap="round"
-      />
-      <rect
-        x="3.25"
-        y="6.75"
-        width="17.5"
-        height="13.25"
-        rx="3.1"
-        fill="#FFFFFF"
-        fillOpacity="0.95"
-      />
-      <path
-        d="M3.5 12.25h17"
-        stroke="#23454F"
-        strokeOpacity="0.28"
-        strokeWidth="1.4"
-      />
-      <rect
-        x="10.25"
-        y="10.85"
-        width="3.5"
-        height="2.7"
-        rx="0.85"
-        fill="#23454F"
-      />
+        strokeLinejoin="round"
+      >
+        <circle cx="6" cy="6" r="2" />
+        <circle cx="6" cy="18" r="2" />
+        <line x1="6" y1="8" x2="6" y2="16" />
+        <line x1="11" y1="6" x2="20" y2="6" />
+        <line x1="11" y1="18" x2="20" y2="18" />
+      </g>
     </svg>
   );
 }
@@ -233,22 +242,21 @@ export function IconDockEducation({ size = 22 }: { size?: number }) {
     >
       <path
         d="M6.5 12.4v4.1c0 1.75 2.46 3.15 5.5 3.15s5.5-1.4 5.5-3.15v-4.1L12 15.1l-5.5-2.7Z"
-        fill="#FFFFFF"
-        fillOpacity="0.62"
+        fill="currentColor"
+        fillOpacity="0.5"
       />
       <path
         d="M12 4.25 2.4 9l9.6 4.75L21.6 9 12 4.25Z"
-        fill="#FFFFFF"
-        fillOpacity="0.97"
+        fill="currentColor"
       />
       <path
         d="M19.8 9.9v5.35"
-        stroke="#FFFFFF"
-        strokeOpacity="0.88"
+        stroke="currentColor"
+        strokeOpacity="0.9"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <circle cx="19.8" cy="15.8" r="1.15" fill="#FFFFFF" />
+      <circle cx="19.8" cy="15.8" r="1.15" fill="currentColor" />
     </svg>
   );
 }
@@ -264,17 +272,16 @@ export function IconDockFaq({ size = 22 }: { size?: number }) {
     >
       <path
         d="M12 3.5c-4.97 0-9 3.54-9 7.9 0 2.38 1.2 4.52 3.1 5.97-.18 1.15-.64 2.18-1.15 2.86-.18.24.02.58.32.53 1.48-.24 2.98-.8 4.02-1.57.87.21 1.78.32 2.71.32 4.97 0 9-3.54 9-7.9S16.97 3.5 12 3.5Z"
-        fill="#FFFFFF"
-        fillOpacity="0.95"
+        fill="currentColor"
       />
       <path
         d="M9.95 9.45a2.15 2.15 0 0 1 4.18.7c0 1.42-2.13 1.88-2.13 3.1"
-        stroke="#384047"
+        className="glyph-cutout-stroke"
         strokeWidth="2.05"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="12" cy="15.95" r="1.1" fill="#384047" />
+      <circle className="glyph-cutout-fill" cx="12" cy="15.95" r="1.1" />
     </svg>
   );
 }
