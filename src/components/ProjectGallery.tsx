@@ -232,7 +232,26 @@ export function ProjectGallery() {
                 height={400}
                 loading="lazy"
               />
-              <span className="gallery-slide-count">{project.slides.length} pages</span>
+              <div className="gallery-thumb-overlay" aria-hidden="true">
+                <span className="gallery-overlay-pill">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="3" width="7" height="7" rx="1.2" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.2" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.2" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.2" />
+                  </svg>
+                  <span>View {project.slides.length} screens</span>
+                </span>
+              </div>
             </div>
 
             <div className="gallery-tile-body">
@@ -241,6 +260,26 @@ export function ProjectGallery() {
                 <StatusBadge status={project.status} label={project.statusLabel} />
               </div>
               <p className="gallery-tagline">{project.tagline}</p>
+            </div>
+
+            <div className="gallery-tile-cta" aria-hidden="true">
+              <span className="gallery-cta-label">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="7" width="14" height="12" rx="2" />
+                  <path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2" />
+                </svg>
+                <span>View {project.slides.length} screens</span>
+              </span>
+              <span className="gallery-cta-arrow">→</span>
             </div>
           </button>
         ))}
