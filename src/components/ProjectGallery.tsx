@@ -207,10 +207,10 @@ export function ProjectGallery() {
     <section aria-labelledby="projects-heading">
       <div className="section-header">
         <h2 id="projects-heading" className="section-title">
-          Projects
+          Selected Works
         </h2>
         <span className="section-subtitle no-print">
-          Select a project to browse desktop &amp; mobile screens side-by-side
+          Select an item to browse screenshots and my role in each
         </span>
       </div>
 
@@ -321,6 +321,7 @@ export function ProjectGallery() {
                 </div>
                 <div className="dialog-meta-row">
                   <span>{activeProject.period}</span>
+                  <span>· {activeProject.roleScope}</span>
                   {activeProject.liveUrl && activeProject.liveLabel && (
                     <a
                       className="dialog-live-link"
@@ -382,32 +383,39 @@ export function ProjectGallery() {
                   role="group"
                   aria-label="Project screenshot slides"
                 >
-                  {activeProject.slides.map((slide, idx) => (
-                    <div
-                      key={slide.desktopSrc}
-                      className="carousel-slide"
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-label={`${idx + 1} of ${activeProject.slides.length}`}
-                    >
-                      <div className="slide-pair">
-                        <img
-                          className="carousel-img carousel-img-desktop"
-                          src={slide.desktopSrc}
-                          alt={slide.desktopAlt}
-                          width={1280}
-                          height={800}
-                        />
-                        <img
-                          className="carousel-img carousel-img-mobile"
-                          src={slide.mobileSrc}
-                          alt={slide.mobileAlt}
-                          width={390}
-                          height={844}
-                        />
+                  {activeProject.slides.map((slide, idx) => {
+                    const hasBoth = Boolean(slide.desktopSrc && slide.mobileSrc);
+                    return (
+                      <div
+                        key={slide.desktopSrc ?? slide.mobileSrc ?? `${activeProject.id}-${idx}`}
+                        className="carousel-slide"
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label={`${idx + 1} of ${activeProject.slides.length}`}
+                      >
+                        <div className="slide-pair">
+                          {slide.desktopSrc && (
+                            <img
+                              className={`carousel-img ${hasBoth ? 'carousel-img-desktop' : 'carousel-img-desktop-solo'}`}
+                              src={slide.desktopSrc}
+                              alt={slide.desktopAlt ?? slide.title}
+                              width={1280}
+                              height={800}
+                            />
+                          )}
+                          {slide.mobileSrc && (
+                            <img
+                              className={`carousel-img ${hasBoth ? 'carousel-img-mobile' : 'carousel-img-mobile-solo'}`}
+                              src={slide.mobileSrc}
+                              alt={slide.mobileAlt ?? slide.title}
+                              width={390}
+                              height={844}
+                            />
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 

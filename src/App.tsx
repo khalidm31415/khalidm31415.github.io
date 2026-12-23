@@ -47,15 +47,15 @@ const TABS: {
   },
   {
     id: 'projects',
-    label: 'Projects',
-    ariaLabel: 'Projects',
+    label: 'Works',
+    ariaLabel: 'Selected Works',
     tileClass: 'dock-tile-projects',
     icon: <IconDockProjects size={22} />,
   },
   {
     id: 'experience',
     label: 'Experience',
-    ariaLabel: 'Work Experience',
+    ariaLabel: 'Experience',
     tileClass: 'dock-tile-experience',
     icon: <IconDockExperience size={22} />,
   },

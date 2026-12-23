@@ -1,8 +1,8 @@
 export interface ProjectSlide {
-  desktopSrc: string;
-  desktopAlt: string;
-  mobileSrc: string;
-  mobileAlt: string;
+  desktopSrc?: string;
+  desktopAlt?: string;
+  mobileSrc?: string;
+  mobileAlt?: string;
   title: string;
   description: string;
 }
@@ -11,6 +11,7 @@ export interface PortfolioProject {
   id: string;
   shortName: string;
   fullName: string;
+  roleScope: string;
   tagline: string;
   period: string;
   status: 'live' | 'wip' | 'archived';
@@ -31,16 +32,6 @@ export interface WorkItem {
   companyLogo: string;
   companyLinkedinUrl?: string;
   period: string;
-  highlights: string[];
-  tech: string[];
-}
-
-export interface VolunteeringItem {
-  role: string;
-  organization: string;
-  organizationLogo: string;
-  organizationLinkedinUrl: string;
-  periods: string;
   highlights: string[];
   tech: string[];
 }
@@ -114,6 +105,7 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'iqf-donation-v2',
     shortName: 'IQF Donation v2',
     fullName: 'IQF Donation Platform v2',
+    roleScope: 'Full-stack',
     tagline: 'Story-driven multi-campaign donation web app with Go + Chi & React',
     period: 'Dec 2026 – Present',
     status: 'live',
@@ -189,6 +181,7 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'iqf-donation-v1',
     shortName: 'IQF Donation v1',
     fullName: 'IQF Web Donation & API v1',
+    roleScope: 'Full-stack',
     tagline: 'First-generation Next.js & Go Fiber donation platform (retired)',
     period: 'Aug 2021 – Jul 2024',
     status: 'archived',
@@ -265,6 +258,7 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'karsa-campus-os',
     shortName: 'Karsa Campus OS',
     fullName: 'Karsa — Academic Information System (SIAKAD)',
+    roleScope: 'Full-stack',
     tagline: 'University academic information system (in development)',
     period: '2026 – Present',
     status: 'wip',
@@ -326,9 +320,103 @@ export const PROJECTS: PortfolioProject[] = [
       },
     ],
   },
+  {
+    id: 'pahamify',
+    shortName: 'Pahamify',
+    fullName: 'Pahamify — Backend Features',
+    roleScope: 'Backend only',
+    tagline:
+      'Backend services powering onboarding missions (MKP) and UTBK study recommendations (Pegasus).',
+    period: 'Jul 2021 – Jun 2022',
+    status: 'wip',
+    statusLabel: 'Backend only',
+    statusNote:
+      'Backend contribution only — I built the backend microservices and APIs powering these features; the mobile app UI was built by the Pahamify mobile team.',
+    summary:
+      'Contributed as a Backend Engineer at Pahamify, building GraphQL/REST services for gamified onboarding missions (Masa Kenalan Pahamify / MKP) and cross-microservice data aggregation for Pegasus, a curated university entrance exam (UTBK/SBMPTN) study recommendation feature for 12th graders.',
+    stack: [
+      'Go',
+      'Echo',
+      'GORM',
+      'Node.js',
+      'Express',
+      'Sequelize',
+      'GraphQL',
+      'MySQL',
+      'Redis',
+      'Kafka',
+      'Firebase API',
+    ],
+    thumbnail: '/projects/pahamify-thumb.png',
+    slides: [
+      {
+        mobileSrc: '/projects/pahamify-mkp.jpg',
+        mobileAlt: 'Pahamify Masa Kenalan Pahamify onboarding missions screen',
+        title: 'MKP — Onboarding Missions (Masa Kenalan Pahamify)',
+        description:
+          'Gamified onboarding checklist awarding Diamonds and Free Trials as new students complete profile setup, quizzes, and chapters — powered by the Mission microservice I worked on (backend only).',
+      },
+      {
+        mobileSrc: '/projects/pahamify-pegasus-recs.png',
+        mobileAlt: 'Pahamify Pegasus weekly UTBK subject recommendations screen',
+        title: 'Pegasus — Weekly Subject Recommendations',
+        description:
+          'Curated weekly TKA & TPS study recommendations (Biologi, Matematika Saintek, Fisika, Kimia) helping 12th graders prepare for UTBK/SBMPTN — backed by cross-microservice recommendation aggregation APIs (backend only).',
+      },
+      {
+        mobileSrc: '/projects/pahamify-pegasus-progress.png',
+        mobileAlt: 'Pahamify Pegasus target major readiness and progress screen',
+        title: 'Pegasus — Target Major Readiness (Progress Kamu)',
+        description:
+          'Displays readiness score (Tingkat Kesiapan), weekly progress targets, target university major passing grade, and Try Out score trends fed by the backend learning analytics services.',
+      },
+      {
+        mobileSrc: '/projects/pahamify-pegasus-result.png',
+        mobileAlt: 'Pahamify Pegasus chapter practice score and mastery result screen',
+        title: 'Pegasus — Chapter Practice & Mastery Result',
+        description:
+          'Post-practice result summary showing score, mastery gain (+22%), and question review — updating the student’s mastery state used for subsequent Pegasus recommendations.',
+      },
+      {
+        mobileSrc: '/projects/pahamify-splash.png',
+        mobileAlt: 'Pahamify mobile app splash screen',
+        title: 'Pahamify Mobile App',
+        description:
+          'Pahamify EdTech mobile app where MKP and Pegasus were shipped. Note: my role was strictly on the backend services; the mobile client was built by the mobile engineering team.',
+      },
+    ],
+  },
 ];
 
 export const WORK_EXPERIENCE: WorkItem[] = [
+  {
+    role: 'Full Stack Engineer',
+    employmentType: 'Volunteer',
+    company: 'Indonesia Quran Foundation (IQF)',
+    companyLogo: '/companies/iqf.png',
+    companyLinkedinUrl: 'https://www.linkedin.com/company/14417414/',
+    period: 'Nov 2026 – Present',
+    highlights: [
+      'Built the v2 multi-campaign story donation platform (dukung.iqf.or.id) with interactive verse-quiz flows and Midtrans Core API payments.',
+      'Provisioned Ubuntu VPS deployments (Docker, Caddy) and set up server monitoring (Grafana, Prometheus, Loki, Beszel, Dozzle, Uptime Kuma).',
+    ],
+    tech: [
+      'Go',
+      'Chi',
+      'pgx',
+      'PostgreSQL',
+      'Midtrans API',
+      'React',
+      'TypeScript',
+      'Ubuntu',
+      'Docker',
+      'Caddy',
+      'Grafana',
+      'Prometheus',
+      'Loki',
+      'Uptime Kuma',
+    ],
+  },
   {
     role: 'Backend Engineer',
     employmentType: 'Full-time',
@@ -368,6 +456,30 @@ export const WORK_EXPERIENCE: WorkItem[] = [
       'Developed gRPC and GraphQL APIs for grouping ethical drug products and displaying prescription status on the checkout page.',
     ],
     tech: ['Go', 'gRPC', 'GraphQL', 'sqlx', 'PostgreSQL', 'Redis'],
+  },
+  {
+    role: 'Full Stack Engineer',
+    employmentType: 'Volunteer',
+    company: 'Indonesia Quran Foundation (IQF)',
+    companyLogo: '/companies/iqf.png',
+    companyLinkedinUrl: 'https://www.linkedin.com/company/14417414/',
+    period: 'Aug 2021 – Jul 2024',
+    highlights: [
+      'Sole software engineer on the v1 donation platform (donasi.iqf.or.id, launched Feb 2022), collaborating with 1 PM, 1 data engineer, and 1 UI designer.',
+      'Automated donation payment verification and campaign tracking previously handled manually by the fundraising team.',
+    ],
+    tech: [
+      'Go',
+      'Fiber',
+      'GORM',
+      'PostgreSQL',
+      'Midtrans API',
+      'Next.js',
+      'React-Bootstrap',
+      'Ubuntu',
+      'Docker',
+      'Nginx',
+    ],
   },
   {
     role: 'Backend Engineer',
@@ -438,7 +550,7 @@ export const WORK_EXPERIENCE: WorkItem[] = [
     tech: ['Real Analysis', 'Mathematical Logic', 'Set Theory'],
   },
   {
-    role: 'AI Engineering Intern',
+    role: 'Intern',
     employmentType: 'Internship',
     company: 'Bahasa.ai',
     companyLogo: '/companies/bahasa.png',
@@ -472,39 +584,6 @@ export const WORK_EXPERIENCE: WorkItem[] = [
     tech: ['High School Mathematics'],
   },
 ];
-
-export const VOLUNTEERING: VolunteeringItem = {
-  role: 'Full Stack Engineer (Volunteer)',
-  organization: 'Indonesia Quran Foundation (IQF)',
-  organizationLogo: '/companies/iqf.png',
-  organizationLinkedinUrl: 'https://www.linkedin.com/company/14417414/',
-  periods: 'Aug 2021 – Jul 2024 · Nov 2026 – Present',
-  highlights: [
-    'Sole software engineer on the v1 donation platform (donasi.iqf.or.id, launched Feb 2022), collaborating with 1 PM, 1 data engineer, and 1 UI designer to automate payment verification previously done manually by the fundraising team.',
-    'Built the v2 multi-campaign story donation platform (dukung.iqf.or.id), provisioned Ubuntu VPS deployments (Docker, Nginx/Caddy), and set up server monitoring (Grafana, Prometheus, Loki, Beszel, Dozzle, Uptime Kuma).',
-  ],
-  tech: [
-    'Go',
-    'Chi',
-    'Fiber',
-    'pgx',
-    'GORM',
-    'PostgreSQL',
-    'Midtrans API',
-    'React',
-    'TypeScript',
-    'Next.js',
-    'React-Bootstrap',
-    'Ubuntu',
-    'Docker',
-    'Nginx',
-    'Caddy',
-    'Grafana',
-    'Prometheus',
-    'Loki',
-    'Uptime Kuma',
-  ],
-};
 
 export const EDUCATION = {
   school: 'Universitas Indonesia',
